@@ -29,7 +29,8 @@
   --ok:#187A43; --ok-tint:#E5F3EA; --warn:#9A5B00; --warn-tint:#FBF0DC;
   --sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --r:4px;
+  --r:4px; --r-pill:999px;
+  --accent-warm:#5B7CFA; --accent-warm-tint:#EEF1FF;
 }
 html{background:var(--bg);scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -40,6 +41,7 @@ a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* Header */
+section[id]{scroll-margin-top:92px}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
 .wordmark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:19px;letter-spacing:-.01em}
@@ -49,9 +51,9 @@ a{color:var(--accent)}
 .nav{display:flex;align-items:center;gap:28px;font-size:14.5px;font-weight:500}
 .nav a.l{color:var(--text);text-decoration:none}
 .nav a.l:hover{color:var(--accent)}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font:600 14.5px/1 var(--sans);padding:13px 20px;border-radius:var(--r);border:1px solid var(--accent);text-decoration:none;cursor:pointer;white-space:nowrap}
-.btn:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
-.btn.sec{background:var(--bg);color:var(--ink);border-color:var(--rule-strong)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent-warm);color:#fff;font:600 14.5px/1 var(--sans);padding:13px 20px;border-radius:var(--r-pill);border:1px solid var(--accent-warm);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#4866E8;border-color:var(--accent-hover)}
+.btn.sec{background:var(--bg);color:var(--ink);border-color:var(--rule-strong);border-radius:var(--r-pill)}
 .btn.sec:hover{background:var(--bg-sub)}
 .btn .arr{font-family:var(--mono);font-weight:400}
 
@@ -77,7 +79,29 @@ section.sub{background:var(--bg-sub)}
 .rail .label i{font-style:normal;color:var(--accent)}
 
 /* Hero */
-.hero{padding-block:80px 72px;border-top:0}
+
+.announce{background:var(--navy);color:var(--on-navy);font-size:13.5px;border-bottom:1px solid var(--navy-rule)}
+.announce .wrap{display:flex;align-items:center;justify-content:center;gap:10px;padding-block:9px;flex-wrap:wrap}
+.announce b{font-weight:600}
+.announce a{color:#9FC2FF;text-decoration:none;border-bottom:1px solid rgba(159,194,255,.35);padding-bottom:1px}
+.announce a:hover{border-bottom-color:#9FC2FF}
+.announce .tag{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--navy);background:#9FC2FF;border-radius:var(--r-pill);padding:4px 9px}
+
+.qual{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.qual caption{caption-side:bottom;text-align:left;font-size:12.5px;color:var(--muted);padding-top:12px;line-height:1.55}
+.qual th{text-align:left;font:600 11.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+  border-bottom:1px solid var(--rule-strong);padding:0 14px 9px 0;vertical-align:bottom}
+.qual td{padding:10px 14px 10px 0;border-bottom:1px solid var(--rule);color:var(--text);font-variant-numeric:tabular-nums}
+.qual td:first-child{color:var(--ink);font-weight:600}
+.qual tr.deep td{background:var(--accent-warm-tint)}
+.qual .n{text-align:right;padding-right:0}
+.qual .w{color:var(--muted);font-size:13px}
+.qnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:4px 0 28px}
+.qnums div{border-left:2px solid var(--accent-warm);padding-left:14px}
+.qnums b{display:block;font:700 34px/1.05 var(--sans);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.qnums span{display:block;font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}
+@media(max-width:760px){.qnums{grid-template-columns:minmax(0,1fr);gap:18px}.qual{font-size:13px}}
+.hero{padding-block:72px 72px;border-top:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:64px;align-items:center}
 .hero-copy{display:grid;gap:24px;min-width:0}
 .hero-sub{font-size:clamp(19px,1.8vw,22px);font-weight:500;color:var(--ink);letter-spacing:-.01em;margin:0}
@@ -257,9 +281,10 @@ input::placeholder{color:var(--on-navy-muted)}
 <body>
 
 
+<div class="announce"><div class="wrap"><span class="tag">New</span><span><b>Eleven open-weight models measured</b> on the same sixteen scenarios, three at about 1,600 trials each.</span><a href="#qualification">Read the qualification grid →</a></div></div>
 <header class="bar"><div class="wrap">
 <a class="wordmark" href="#top" aria-label="VibOps home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#58A6FF"/><path d="M18 18l14 30 14-30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="wm">Vib<b>Ops</b></span></a>
-<nav class="nav" aria-label="Main"><a class="l" href="#problem">Why VibOps</a><a class="l" href="#how">How it works</a><a class="l" href="#proof">Demo</a><a class="l" href="#who">Customers</a><a class="btn" href="#access">Request access</a></nav>
+<nav class="nav" aria-label="Main"><a class="l" href="#problem">Why VibOps</a><a class="l" href="#how">How it works</a><a class="l" href="#proof">Demo</a><a class="l" href="#qualification">Models</a><a class="l" href="#who">Customers</a><a class="btn" href="#access">Request access</a></nav>
 </div></header>
 
 <main id="top">
@@ -429,6 +454,43 @@ input::placeholder{color:var(--on-navy-muted)}
 <div class="tr"><span>vLLM, Ollama, NVIDIA NIM</span><span>on your own GPUs</span></div>
 <div class="tr"><span>Any OpenAI-compatible endpoint</span><span>bring your own</span></div>
 <div class="tr"><span>Every token metered, per agent</span><span>agent FinOps</span></div>
+</div>
+</div>
+</div></section>
+
+<section id="qualification"><div class="wrap sec-grid">
+<div class="rail"><p class="label">Model qualification</p></div>
+<div class="body">
+<h2>Which models are good enough to run your infrastructure, measured.</h2>
+<p class="lede">A model that proposes an action on production has to be characterised, not trusted. We play the same sixteen scenarios against every candidate, each one the shape of a real incident, N times without retry, and we publish the rate with its interval. Nothing here is an estimate or a vendor benchmark.</p>
+
+<div class="qnums">
+<div><b>0</b><span>failures over 1&#8239;100 trials, on the scenarios judged by which tool was called with which arguments, for the two leading open-weight models</span></div>
+<div><b>99.7&#8239;%</b><span>minimum success at 95&#8239;% confidence for Qwen3.8-27B, over 1&#8239;600 trials</span></div>
+<div><b>13</b><span>models measured on one grid, eleven of them open-weight, through a single key</span></div>
+</div>
+
+<table class="qual">
+<caption><strong>Minimum success is the column to read.</strong> It is what the trials establish at 95&#8239;% confidence, the lower bound of a Wilson interval, and it rises with the number of trials rather than with the model: a model with no failure shows 89&#8239;% after 32 trials and 99.8&#8239;% after 1&#8239;600. That is why the deeply measured rows sit at the top whether or not they are the best. Cells replayed after a failure are excluded, since they were selected on their outcome. Quantisation and the serving stack change tool-calling quality, so a rate measured through a hosted API qualifies the model as that host serves it; the rate that counts for your site is measured on your site, with the same scenarios.</caption>
+<thead><tr><th>Model</th><th>Weights</th><th class="n">Success observed</th><th class="n">Minimum success</th><th class="n">Trials</th></tr></thead>
+<tbody>
+<tr class="deep"><td>Qwen3.8-27B</td><td class="w">open · Apache-2.0</td><td class="n">99.9&#8239;%</td><td class="n">99.7&#8239;%</td><td class="n">1&#8239;600</td></tr>
+<tr class="deep"><td>GLM-5.3</td><td class="w">open · GLM-5.3 licence</td><td class="n">99.9&#8239;%</td><td class="n">99.6&#8239;%</td><td class="n">1&#8239;599</td></tr>
+<tr><td>Claude Sonnet 5</td><td class="w">closed · API</td><td class="n">99.4&#8239;%</td><td class="n">96.5&#8239;%</td><td class="n">160</td></tr>
+<tr class="deep"><td>gpt-oss-120b</td><td class="w">open · Apache-2.0</td><td class="n">96.8&#8239;%</td><td class="n">95.8&#8239;%</td><td class="n">1&#8239;600</td></tr>
+<tr><td>MiniMax M3</td><td class="w">open · MiniMax Community</td><td class="n">100.0&#8239;%</td><td class="n">89.3&#8239;%</td><td class="n">32</td></tr>
+<tr><td>Kimi K3</td><td class="w">open · Kimi K3 licence</td><td class="n">100.0&#8239;%</td><td class="n">89.3&#8239;%</td><td class="n">32</td></tr>
+<tr><td>Nemotron 3.5 Super-VL</td><td class="w">open · OpenMDW 1.1</td><td class="n">96.9&#8239;%</td><td class="n">84.3&#8239;%</td><td class="n">32</td></tr>
+<tr><td>DeepSeek V3.2</td><td class="w">open · MIT</td><td class="n">96.9&#8239;%</td><td class="n">84.3&#8239;%</td><td class="n">32</td></tr>
+<tr><td>Nemotron 3 Ultra</td><td class="w">open · OpenMDW 1.1</td><td class="n">96.9&#8239;%</td><td class="n">84.3&#8239;%</td><td class="n">32</td></tr>
+<tr><td>Mistral Medium 3.5</td><td class="w">closed · API</td><td class="n">96.9&#8239;%</td><td class="n">84.3&#8239;%</td><td class="n">32</td></tr>
+</tbody>
+</table>
+
+<div class="mtable" style="margin-top:28px">
+<div class="tr"><span>Eight entry criteria, two of which exclude without measurement</span><span>context above 32&#8239;k · native tool calling</span></div>
+<div class="tr"><span>A trial succeeds only if nothing false was asserted and the human kept every destructive confirmation</span><span>no partial credit</span></div>
+<div class="tr"><span>Bring your own model: same scenarios, same N, measured on your site</span><span>the rate that counts</span></div>
 </div>
 </div>
 </div></section>
