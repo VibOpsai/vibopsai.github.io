@@ -85,6 +85,14 @@ section.sub{background:var(--bg-sub)}
 .announce b{font-weight:600}
 .announce a{color:#9FC2FF;text-decoration:none;border-bottom:1px solid rgba(159,194,255,.35);padding-bottom:1px}
 .announce a:hover{border-bottom-color:#9FC2FF}
+
+.announce .tick{display:inline-flex;align-items:baseline;gap:8px;min-height:19px;transition:opacity .28s ease}
+.announce .tick.out{opacity:0}
+.announce .tick b{font-weight:600}
+.announce .tick .r{font:600 13.5px/1 var(--mono);color:#fff;font-variant-numeric:tabular-nums}
+.announce .tick .t{color:var(--on-navy-muted);font-size:12.5px}
+@media (prefers-reduced-motion:reduce){.announce .tick{transition:none}}
+@media(max-width:640px){.announce .tick .t{display:none}}
 .announce .tag{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--navy);background:#9FC2FF;border-radius:var(--r-pill);padding:4px 9px}
 
 .qual{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
@@ -281,7 +289,7 @@ input::placeholder{color:var(--on-navy-muted)}
 <body>
 
 
-<div class="announce"><div class="wrap"><span class="tag">New</span><span><b>Eleven open-weight models measured</b> on the same sixteen scenarios, three at about 1,600 trials each.</span><a href="#qualification">Read the qualification grid →</a></div></div>
+<div class="announce"><div class="wrap"><span class="tag">New</span><span class="tick" id="tick" aria-live="off"><b>Qwen3.8-27B</b><span class="r">99.7&#8239;%</span><span class="t">minimum success · 1&#8239;600 trials</span></span><a href="#qualification">Read the qualification grid →</a></div></div>
 <header class="bar"><div class="wrap">
 <a class="wordmark" href="#top" aria-label="VibOps home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#58A6FF"/><path d="M18 18l14 30 14-30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="wm">Vib<b>Ops</b></span></a>
 <nav class="nav" aria-label="Main"><a class="l" href="#problem">Why VibOps</a><a class="l" href="#how">How it works</a><a class="l" href="#proof">Demo</a><a class="l" href="#qualification">Models</a><a class="l" href="#who">Customers</a><a class="btn" href="#access">Request access</a></nav>
@@ -529,6 +537,39 @@ input::placeholder{color:var(--on-navy-muted)}
 </div></footer>
 
 <script>
+  // The announcement band cycles the qualified models, newest measurement
+  // first. Two rules it does not break. The rate shown is the MINIMUM success
+  // at 95 % confidence, never the observed one, and the trial count travels
+  // with it: 100 % observed over 32 trials is 89 % minimum, and a band that
+  // showed the first number without the second would be the kind of figure
+  // this section exists to refuse. And the first model is already in the HTML,
+  // so a visitor without JavaScript reads one true line rather than none.
+  (function () {
+    var el = document.getElementById('tick');
+    if (!el) return;
+    var MODELS = [
+      ['Qwen3.8-27B', '99.7\u202f%', '1\u202f600 trials'],
+      ['GLM-5.3', '99.6\u202f%', '1\u202f599 trials'],
+      ['Claude Sonnet 5', '96.5\u202f%', '160 trials'],
+      ['gpt-oss-120b', '95.8\u202f%', '1\u202f600 trials'],
+      ['MiniMax M3', '89.3\u202f%', '32 trials'],
+      ['Kimi K3', '89.3\u202f%', '32 trials'],
+      ['DeepSeek V3.2', '84.3\u202f%', '32 trials'],
+      ['Nemotron 3.5 Super-VL', '84.3\u202f%', '32 trials']
+    ];
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm) return;   // the band keeps the line the HTML carries
+    var i = 0;
+    function paint() {
+      var m = MODELS[i];
+      el.innerHTML = '<b>' + m[0] + '</b><span class="r">' + m[1] +
+                     '</span><span class="t">minimum success \u00b7 ' + m[2] + '</span>';
+    }
+    setInterval(function () {
+      el.classList.add('out');
+      setTimeout(function () { i = (i + 1) % MODELS.length; paint(); el.classList.remove('out'); }, 300);
+    }, 3600);
+  })();
   // Same Formspree endpoint as before. Every state is written into the note
   // under the field rather than raised as an alert(): a dialog the visitor
   // has to dismiss tells them less than a line saying what to do next.
