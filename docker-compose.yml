@@ -48,7 +48,7 @@ services:
   # ─── Core API ─────────────────────────────────────────────────────────────
 
   core:
-    image: ghcr.io/davidmacamara-boop/vibops-core@sha256:9acb303a10f64d02db01bc57aa99e1f4d769e6bd85a2588d8789b7d36c372b1d
+    image: ghcr.io/davidmacamara-boop/vibops-core@sha256:14d2466be1ed2e5cdc97889c8c768095a9b88415bfbad7847aa5fef14a047168
     container_name: vibops_core
     restart: unless-stopped
     command: ["api"]
@@ -123,7 +123,7 @@ services:
   # ─── Worker + Beat ────────────────────────────────────────────────────────
 
   worker:
-    image: ghcr.io/davidmacamara-boop/vibops-worker@sha256:f3ec30c9e30a4375e24cc356bb1635285c7cf8b2d4acdc8b7088c6c9f87a054c
+    image: ghcr.io/davidmacamara-boop/vibops-worker@sha256:46b3d9c9836b60509948b400838a88479eb0032c1fc8c03995d5b2e67493d855
     container_name: vibops_worker
     restart: unless-stopped
     command: ["worker"]
@@ -177,7 +177,7 @@ services:
       - vibops_net
 
   beat:
-    image: ghcr.io/davidmacamara-boop/vibops-core@sha256:9acb303a10f64d02db01bc57aa99e1f4d769e6bd85a2588d8789b7d36c372b1d
+    image: ghcr.io/davidmacamara-boop/vibops-core@sha256:14d2466be1ed2e5cdc97889c8c768095a9b88415bfbad7847aa5fef14a047168
     container_name: vibops_beat
     restart: unless-stopped
     command: ["beat"]
@@ -510,7 +510,7 @@ services:
   # ─── Agent ────────────────────────────────────────────────────────────────
 
   agent:
-    image: ghcr.io/davidmacamara-boop/vibops-agent@sha256:b522e41ac0415ce2d887116709ea8dc8c41213d469e862ee23b9eb4f54efd5d3
+    image: ghcr.io/davidmacamara-boop/vibops-agent@sha256:e5314cab3354fa8d2b761ab1226c4fc1122ac6af185bd75b4c3923282732194f
     container_name: vibops_agent
     restart: unless-stopped
     env_file: .env
@@ -549,7 +549,7 @@ services:
   # ─── Console ──────────────────────────────────────────────────────────────
 
   console:
-    image: ghcr.io/davidmacamara-boop/vibops-console@sha256:4c93f383fe446f19496d334a316d33f416858a16560e017abd6b7b93bb7ec08d
+    image: ghcr.io/davidmacamara-boop/vibops-console@sha256:cf21323b5dc5f81963c2569b6a1bd2ecd4b9f4250e82fbd2715d2879b8cd43f5
     container_name: vibops_console
     restart: unless-stopped
     env_file: .env
@@ -592,7 +592,7 @@ services:
   #
   # Sous profil, donc inerte tant qu'on ne demande pas `--profile connect`.
   connect:
-    image: ghcr.io/davidmacamara-boop/vibops-connect@sha256:15ab773fd435a4b89c964db2ebfac9dcb02e6137c2c56ddcc3ba71db8de371c8
+    image: ghcr.io/davidmacamara-boop/vibops-connect@sha256:83c02295f2388a6cab03199dd68dd192f3a941071d8fb37e568a0ace07aac6a0
     container_name: vibops_connect
     restart: unless-stopped
     profiles: ["connect"]
@@ -627,7 +627,7 @@ services:
       - vibops_net
 
   llm-proxy:
-    image: ghcr.io/davidmacamara-boop/vibops-llm-proxy@sha256:499957e85560de9a13bb7631892074c7a3b36914b023797415b311865e826336
+    image: ghcr.io/davidmacamara-boop/vibops-llm-proxy@sha256:e2b184f70e800dcdcb3e98d9da49d94e97588b7b4f61c3164e597dc129c4bebf
     container_name: vibops_llm_proxy
     restart: unless-stopped
     # Boucle locale, et c'est tout ce qu'on peut faire par defaut.
