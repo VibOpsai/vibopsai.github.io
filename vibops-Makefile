@@ -46,6 +46,7 @@ quickstart:
 		VAULT=$$(openssl rand -base64 32 | tr '+/' '-_'); \
 		INTERNALKEY=$$(openssl rand -hex 32); \
 		APPROLEPASS=$$(openssl rand -hex 24); \
+		AUDITSIGN=$$(openssl rand -base64 32); \
 		sed -i.bak "s/change-me-in-production/$$SECRET/" .env; \
 		sed -i.bak "s/change-me-jwt-secret-in-production/$$JWT/" .env; \
 		sed -i.bak "s/^POSTGRES_PASSWORD=$$/POSTGRES_PASSWORD=$$PGPASS/" .env; \
@@ -57,8 +58,9 @@ quickstart:
 		sed -i.bak "s|^VAULT_KEY=$$|VAULT_KEY=$$VAULT|" .env; \
 		sed -i.bak "s/^INTERNAL_API_KEY=$$/INTERNAL_API_KEY=$$INTERNALKEY/" .env; \
 		sed -i.bak "s/^APP_ROLE_PASSWORD=$$/APP_ROLE_PASSWORD=$$APPROLEPASS/" .env; \
+		sed -i.bak "s|^AUDIT_SIGNING_KEY=$$|AUDIT_SIGNING_KEY=$$AUDITSIGN|" .env; \
 		rm -f .env.bak; \
-		echo "→ SECRET_KEY, JWT_SECRET_KEY, VAULT_KEY, INTERNAL_API_KEY, APP_ROLE_PASSWORD, POSTGRES_PASSWORD, REDIS_PASSWORD, GRAFANA_PASSWORD and BACKUP_PASSPHRASE generated"; \
+		echo "→ SECRET_KEY, JWT_SECRET_KEY, VAULT_KEY, AUDIT_SIGNING_KEY, INTERNAL_API_KEY, APP_ROLE_PASSWORD, POSTGRES_PASSWORD, REDIS_PASSWORD, GRAFANA_PASSWORD and BACKUP_PASSPHRASE generated"; \
 		echo "  (APP_ROLE_PASSWORD turns on PostgreSQL Row Level Security — tenant isolation, ADR 0047)"; \
 		echo ""; \
 		echo "  ⚠ BACKUP_PASSPHRASE encrypts your nightly backups and exists only in .env."; \

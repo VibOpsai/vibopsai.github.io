@@ -20,7 +20,7 @@ set -euo pipefail
 # ─────────────────────────────────────────────────────────────────────────────
 
 VIBOPS_DIR="/opt/vibops"
-VIBOPS_VERSION="${VIBOPS_VERSION:-v0.79.3}"
+VIBOPS_VERSION="${VIBOPS_VERSION:-v0.79.4}"
 LLM_API_KEY="${LLM_API_KEY:-}"
 LLM_MODEL="${LLM_MODEL:-claude-sonnet-5}"
 LLM_PROVIDER="${LLM_PROVIDER:-claude}"
@@ -294,6 +294,10 @@ if [[ ! -f .env ]]; then
   APP_ROLE_PASSWORD=$(openssl rand -hex 24)
   SECRET_KEY=$(openssl rand -hex 32)
   JWT_SECRET_KEY=$(openssl rand -base64 32)
+  # Ed25519 seed for what leaves the instance — exports, receipts, anchored heads
+  # (ADR 0089). 32 random bytes in base64; the public half is served on
+  # /api/v1/audit/public-key. Without it, artefacts say "no signing key configured".
+  AUDIT_SIGNING_KEY=$(openssl rand -base64 32)
   # Fernet wants 32 bytes in URL-safe base64: plain `openssl rand -base64` carries
   # '+' or '/' about one time in three and core then refuses the key at start-up.
   VAULT_KEY=$(python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())" 2>/dev/null \
@@ -354,6 +358,7 @@ BACKUP_ITER=600000
 # ─── Security ───────────────────────────────────────────────
 SECRET_KEY=${SECRET_KEY}
 VAULT_KEY=${VAULT_KEY}
+AUDIT_SIGNING_KEY=${AUDIT_SIGNING_KEY}
 INTERNAL_API_KEY=${INTERNAL_API_KEY}
 
 # ─── Auth ───────────────────────────────────────────────────
