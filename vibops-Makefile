@@ -159,27 +159,13 @@ update:
 	@echo ""
 	@$(MAKE) check --no-print-directory
 
-# Section 14 du manuel, « Troubleshooting », qui decrit precisement l'archive que
-# cette cible produit — et qui n'existait pas non plus. Rien n'est envoye nulle
-# part : l'archive reste sur la machine, a l'operateur de la transmettre.
+# Section 14 of the manual, "Troubleshooting". Nothing is sent anywhere: the
+# archive stays on the machine and the operator decides whether it leaves.
+# The recipe used to redact `.env` and ship the logs untouched; the script
+# redacts every file and refuses to write an archive that still holds a secret.
+#   make debug ARGS="--since 24h --mask Acme"
 debug:
-	@BUNDLE="vibops-debug-$$(date -u +%Y-%m-%d-%H%M%S)"; \
-	mkdir -p "$$BUNDLE"; \
-	{ echo "# System"; uname -a; echo; \
-	  echo "# CPU/RAM"; nproc 2>/dev/null; free -h 2>/dev/null || true; echo; \
-	  echo "# Disk"; df -h . ; echo; \
-	  echo "# Docker"; docker version --format "{{.Server.Version}}" 2>/dev/null; \
-	  docker compose version 2>/dev/null; } > "$$BUNDLE/system.txt" 2>&1; \
-	docker compose ps > "$$BUNDLE/containers.txt" 2>&1; \
-	docker stats --no-stream > "$$BUNDLE/stats.txt" 2>&1 || true; \
-	for svc in $$(docker compose config --services); do \
-	  docker compose logs --tail 500 --no-color "$$svc" > "$$BUNDLE/log-$$svc.txt" 2>&1; \
-	done; \
-	sed -E "s/=(.+)/=<redacted>/" .env > "$$BUNDLE/env-keys.txt" 2>/dev/null || true; \
-	tar czf "$$BUNDLE.tar.gz" "$$BUNDLE" && rm -rf "$$BUNDLE"; \
-	echo "→ $$BUNDLE.tar.gz"; \
-	echo "  Les valeurs du .env sont remplacees par <redacted> — seuls les noms"; \
-	echo "  de variables partent. Relisez l'archive avant de la transmettre."
+	@bash scripts/support-bundle.sh $(ARGS)
 
 # Meme garde-fou qu'au quickstart : `make up` est le chemin de celui qui a deja
 # son .env, donc precisement celui que l'imbrication laissait sans Caddyfile.
@@ -329,6 +315,7 @@ help:
 	@echo "  make down                                  Stop the stack"
 	@echo "  make check                                 Health check (all services)"
 	@echo "  make logs SERVICE=core                     Tail logs for a service"
+	@echo "  make debug                                 Redacted support bundle (stays local)"
 	@echo "  make hash PASSWORD=yourpassword            Generate scrypt password hash"
 	@echo ""
 	@echo "  make pilot-create-client \\"
